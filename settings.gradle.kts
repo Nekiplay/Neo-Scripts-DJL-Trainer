@@ -1,0 +1,1 @@
+rootProject.name = "Neo-Scripts-DJL-Trainer"
