@@ -56,6 +56,9 @@ class LuaScript(val scriptName: String, private val luaManager: LuaManager) {
                 djlLibrary!!
                 //scriptGlobals.get("djl")
             }
+            "threads", -> {
+                ThreadLib()
+            }
             else -> return null
         }
 
