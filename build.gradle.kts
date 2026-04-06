@@ -1,5 +1,6 @@
 plugins {
     kotlin("jvm") version "2.2.21"
+    id("com.github.johnrengelman.shadow") version "8.1.1"
 }
 
 group = "org.example"
@@ -22,9 +23,7 @@ repositories {
 }
 
 dependencies {
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("org.slf4j:slf4j-simple:2.0.9")
 
     implementation(kotlin("stdlib"))
 
@@ -38,10 +37,25 @@ dependencies {
     implementation("ai.djl.pytorch:pytorch-native-auto:1.9.1")
 }
 
-kotlin {
-    jvmToolchain(21)
+tasks.shadowJar {
+    archiveFileName.set("ML.jar")
+
+    manifest {
+        attributes["Main-Class"] = "org.example.Main"
+    }
+
+    mergeServiceFiles() // Merges files in META-INF/services
+
+    // 2. Exclude signatures (avoids SecurityException when running)
+    exclude("META-INF/*.SF")
+    exclude("META-INF/*.DSA")
+    exclude("META-INF/*.RSA")
 }
 
-tasks.test {
-    useJUnitPlatform()
+tasks.build {
+    dependsOn(tasks.shadowJar)
+}
+
+kotlin {
+    jvmToolchain(21)
 }

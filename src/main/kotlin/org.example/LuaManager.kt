@@ -16,6 +16,7 @@ class LuaManager() {
         private val luaExtensions = arrayOf(".lua", ".luac")
         // Precompute config paths
         private val baseModuleSearchPaths = arrayOf(
+            "",
             "/",
             "libs/",
             "lib/",

@@ -44,6 +44,21 @@ class LuaScript(val scriptName: String, private val luaManager: LuaManager) {
                 return requireModule(moduleName)
             }
         })
+
+        scriptGlobals.set("print", object : VarArgFunction() {
+            override fun invoke(args: Varargs): Varargs {
+                val message = StringBuilder()
+
+                // Обрабатываем все переданные аргументы
+                for (i in 1..args.narg()) {
+                    if (i > 1) message.append(" ")
+                    message.append(args.arg(i).tojstring())
+                }
+                val messageStr = message.toString()
+                Main.LOGGER.info(messageStr)
+                return NIL
+            }
+        })
     }
 
     private fun getSystemModule(name: String): LuaValue? {
